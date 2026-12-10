@@ -41,11 +41,16 @@ def get_user(conn, username):
 
 def login_user(conn, username, password):
     """Check a username and password. Returns (True or False, a message)."""
-    _, username, stored_hash = get_user(conn, username) # Retrive user from the database
-    if username.lower() == username.strip().lower():
-        if is_valid_hash(password, stored_hash):
-            return True, "Welcome back!"
-    return False, "Wrong username or password."      # the same message for both problems, on purpose
+    user = get_user(conn, username.strip())
+
+    if user is None:
+        return False, "Wrong username or password."
+
+    stored_hash = user[2]
+    if is_valid_hash(password, stored_hash):
+        return True, "Welcome back!"
+
+    return False, "Wrong username or password."
 
 
 
