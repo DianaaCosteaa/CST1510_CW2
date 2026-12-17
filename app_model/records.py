@@ -3,7 +3,7 @@ from pathlib import Path
 import pandas as pd
 
 
-PATH = Path(__file__).resolve().parent / "DATA" / "raw.csv"
+PATH = Path(__file__).resolve().parent.parent / "DATA" / "raw.csv"
 
 
 def load_data(conn):

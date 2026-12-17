@@ -27,6 +27,8 @@ def register_user(conn, username, password):
         return False, "Username cannot be empty or contain a comma."
     if len(password) < 8:
         return False, "Password must be at least 8 characters."
+    if get_user(conn, username) is not None:
+        return False, "That username is already taken."
     
 
     add_user(conn, username, password) #Add user to the database
@@ -36,7 +38,10 @@ def register_user(conn, username, password):
 def get_user(conn, username):
     """Retrive a user from the databese by name."""
     cursor = conn.cursor()
-    cursor.execute("SELECT *FROM users WHERE username= ?", (username,))
+    cursor.execute(
+        "SELECT * FROM users WHERE username = ? COLLATE NOCASE",
+        (username,),
+    )
     return cursor.fetchone()
 
 def login_user(conn, username, password):

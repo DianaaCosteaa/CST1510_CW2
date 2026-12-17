@@ -65,3 +65,4 @@ if __name__ == "__main__":                        #Run this block when fetch_dat
         print(table.head())                       #Display the first five rows of the cleaned table.
         save_data(table, RAW_FILE)                #Save the entire cleaned table to DATA/raw.csv.
 
+                                                   #.\.venv\Scripts\python.exe .\fetch_data.py
