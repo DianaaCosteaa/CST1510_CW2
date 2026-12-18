@@ -6,6 +6,24 @@ from app_model.records import get_all_records
 from app_model.session import require_login
 
 
+# NEW: Group the three Dashboard calculations in one class.
+class RepositoryStats:                                                   #RepositoryStats is the class, and stats is the object created for the current selection. It keeps the filtered records and the selected values together. The Dashboard uses its three methods to display the count, average and maximum.”
+    """Calculate dashboard metrics for the current selection."""
+
+    def __init__(self, records, values):
+        self.records = records
+        self.values = values
+
+    def count(self):
+        return len(self.records)
+
+    def average(self):
+        return round(self.values.mean(), 2)
+
+    def highest(self):
+        return self.values.max()
+
+
 st.set_page_config(page_title="Repository Dashboard", layout="wide")
 require_login()
 st.title("Repository Dashboard")
@@ -43,10 +61,12 @@ if measured.empty:
     st.info(f"No {measure.lower()} data for this selection.")
     st.stop()
 
+# NEW: Create an object and use its methods to display the metrics.
+stats = RepositoryStats(df, measured[column])
 left, middle, right = st.columns(3)
-left.metric("Repositories", len(df))
-middle.metric(f"Average {measure.lower()}", round(measured[column].mean(), 2))
-right.metric(f"Highest {measure.lower()}", measured[column].max())
+left.metric("Repositories", stats.count())
+middle.metric(f"Average {measure.lower()}", stats.average())
+right.metric(f"Highest {measure.lower()}", stats.highest())
 
 if language == "All languages":
     st.subheader(f"Average {measure.lower()} by language")
